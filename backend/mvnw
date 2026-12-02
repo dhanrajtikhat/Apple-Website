@@ -1,0 +1,20 @@
+#!/bin/sh
+# Minimal Maven Wrapper script (Unix). Windows should use mvnw.cmd
+
+BASEDIR=$(cd "$(dirname "$0")"; pwd -P)
+
+WRAPPER_JAR="$BASEDIR/.mvn/wrapper/maven-wrapper.jar"
+PROPS_FILE="$BASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+  WRAPPER_URL=$(grep '^wrapperUrl=' "$PROPS_FILE" | sed 's/wrapperUrl=//')
+  echo "Downloading Maven Wrapper jar..."
+  mkdir -p "$(dirname "$WRAPPER_JAR")"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$WRAPPER_URL" -o "$WRAPPER_JAR"
+  else
+    wget -q "$WRAPPER_URL" -O "$WRAPPER_JAR"
+  fi
+fi
+
+exec ${JAVA_HOME:+$JAVA_HOME/bin/}java -Dmaven.multiModuleProjectDirectory="$BASEDIR" -classpath "$WRAPPER_JAR" org.apache.maven.wrapper.MavenWrapperMain "$@"
